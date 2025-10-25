@@ -1,5 +1,6 @@
 import { findSourceFiles } from "@adapters/filesystem/fileScanner";
 import { parseImports, normalizeImportPaths } from "@adapters/filesystem/importParser";
+import { runStaticAnalysis } from "@core/analyzer";
 
 const options = {
   rootPath: "./sample-src",
@@ -11,5 +12,7 @@ const files = findSourceFiles(options);
 const parsed = parseImports(files);
 const normalized = normalizeImportPaths(parsed, files);
 
-console.log("Parsed Import Data:");
-console.dir(normalized, { depth: null });
+const analysis = runStaticAnalysis(normalized);
+
+console.log("\n Static Dependency Analysis Result:");
+console.dir(analysis, { depth: null });
