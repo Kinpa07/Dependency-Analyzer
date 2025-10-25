@@ -11,8 +11,8 @@ import { AnalysisOptions } from "@core/types";
 loadEnv();
 
 export const DEFAULT_CONFIG: AnalysisOptions = {
-  rootPath: "./sample-src",
-  include: ["ts"],
+  rootPath: "./sample-js",
+  include: ["ts", "js", "jsx"],
   exclude: ["node_modules", ".test.ts", ".spec.ts"],
   useLlm: process.env.USE_LLM === "true",
 };

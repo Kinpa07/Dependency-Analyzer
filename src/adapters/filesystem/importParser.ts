@@ -22,6 +22,9 @@ export interface FileImportData {
 export function parseImports(filePaths: string[]): FileImportData[] {
   const project = new Project({
     skipAddingFilesFromTsConfig: true,
+    compilerOptions: {
+      allowJs: true,
+    },
   });
 
   // Add each file to the in-memory project

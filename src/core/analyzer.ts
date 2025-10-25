@@ -15,7 +15,10 @@ import { Cycle, StaticAnalysisResult } from "@core/types";
  * - Removes ".ts" extension
  */
 function normalize(p: string): string {
-  return path.normalize(p).replace(/\\/g, "/").replace(/\.ts$/, "");
+  return path
+    .normalize(p)
+    .replace(/\\/g, "/")
+    .replace(/\.(t|j)sx?$/, ""); // removes .ts, .tsx, .js, .jsx
 }
 
 /**

@@ -4,11 +4,7 @@
 
 import fs from "fs";
 import path from "path";
-import {
-  AnalysisReport,
-  StaticAnalysisResult,
-  LlmInsights,
-} from "@core/types";
+import { AnalysisReport, StaticAnalysisResult, LlmInsights } from "@core/types";
 
 /**
  * Builds a structured report object from analysis results.
@@ -25,8 +21,7 @@ export function buildReport(
     summary: {
       totalFiles: staticResult.metrics.totalFiles,
       totalDependencies: staticResult.metrics.totalEdges,
-      localDependencies:
-        staticResult.metrics.totalEdges - externals.length,
+      localDependencies: staticResult.metrics.totalEdges - externals.length,
       externalDependencies: externals,
       complexityLevel: staticResult.complexityLevel,
     },
@@ -43,7 +38,7 @@ export function generateMarkdownReport(
   report: AnalysisReport,
   staticResult?: StaticAnalysisResult
 ): string {
-  let md = `# TypeScript Dependency Analysis Report\n\n`;
+  let md = `# Dependency Analysis Report\n\n`;
 
   // Summary
   md += `## Summary\n`;
@@ -59,18 +54,26 @@ export function generateMarkdownReport(
     const metrics = staticResult.metrics;
 
     md += `## Dependency Metrics\n`;
-    md += `- **Total Imports (Out-degree):** ${Object.values(metrics.outDegree).reduce((a, b) => a + b, 0)}\n`;
-    md += `- **Total Times Imported (In-degree):** ${Object.values(metrics.inDegree).reduce((a, b) => a + b, 0)}\n\n`;
+    md += `- **Total Imports (Out-degree):** ${Object.values(
+      metrics.outDegree
+    ).reduce((a, b) => a + b, 0)}\n`;
+    md += `- **Total Times Imported (In-degree):** ${Object.values(
+      metrics.inDegree
+    ).reduce((a, b) => a + b, 0)}\n\n`;
 
     md += `### Most Dependent Modules (importing many others)\n`;
     metrics.mostDependent.forEach((m, i) => {
-      md += `${i + 1}. \`${m}\` — imports ${metrics.outDegree[m] ?? 0} modules\n`;
+      md += `${i + 1}. \`${m}\` — imports ${
+        metrics.outDegree[m] ?? 0
+      } modules\n`;
     });
     md += `\n`;
 
     md += `### Most Depended-On Modules (imported by many)\n`;
     metrics.mostDependedOn.forEach((m, i) => {
-      md += `${i + 1}. \`${m}\` — imported by ${metrics.inDegree[m] ?? 0} modules\n`;
+      md += `${i + 1}. \`${m}\` — imported by ${
+        metrics.inDegree[m] ?? 0
+      } modules\n`;
     });
     md += `\n`;
   }
@@ -118,10 +121,19 @@ export function generateMarkdownReport(
 export function exportMarkdownReport(
   report: AnalysisReport,
   staticResult: StaticAnalysisResult,
-  outputPath?: string
+  outputPath?: string,
+  rootPath?: string
 ): void {
+  // Determine report file name
+  let reportName = "analysis-report";
+
+  if (rootPath) {
+    const folderName = path.basename(path.resolve(rootPath));
+    reportName += `-${folderName}`;
+  }
+
   const targetPath =
-    outputPath ?? path.resolve(process.cwd(), "analysis-report.md");
+    outputPath ?? path.resolve(process.cwd(), `${reportName}.md`);
 
   const markdown = generateMarkdownReport(report, staticResult);
   fs.writeFileSync(targetPath, markdown, "utf-8");
