@@ -98,6 +98,24 @@ export function generateMarkdownReport(
     md += "\n";
   }
 
+  // Unresolved Imports
+  if (staticResult?.rawImports) {
+    const unresolvedEntries = staticResult.rawImports
+      .filter((f) => f.unresolvedImports && f.unresolvedImports.length > 0)
+      .map((f) => ({
+        file: f.file,
+        unresolved: f.unresolvedImports!,
+      }));
+
+    if (unresolvedEntries.length > 0) {
+      md += `##  Unresolved Imports\n`;
+      unresolvedEntries.forEach(({ file, unresolved }) => {
+        md += `- **${path.basename(file)}** → ${unresolved.join(", ")}\n`;
+      });
+      md += `\n`;
+    }
+  }
+
   // LLM insights
   if (report.llmInsights) {
     md += `## LLM Insights\n\n### Issues\n`;
@@ -108,6 +126,8 @@ export function generateMarkdownReport(
     );
     md += "\n";
   }
+
+  md += `---\n_Analysis completed successfully._\n`;
 
   return md;
 }

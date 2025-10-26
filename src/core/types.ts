@@ -27,7 +27,7 @@ export interface GraphMetrics {
   inDegree: Record<ModuleId, number>;
   outDegree: Record<ModuleId, number>;
   mostDependedOn: ModuleId[]; // high in-degree
-  mostDependent: ModuleId[];  // high out-degree
+  mostDependent: ModuleId[]; // high out-degree
 }
 
 /**
@@ -37,6 +37,16 @@ export interface GraphMetrics {
 export type Cycle = ModuleId[];
 
 /**
+ * Parsed import information for a single file.
+ * Includes both resolved and unresolved imports.
+ */
+export interface FileImportData {
+  file: ModuleId;
+  imports: string[];
+  unresolvedImports?: string[];
+}
+
+/**
  * Result from the static dependency analysis.
  */
 export interface StaticAnalysisResult {
@@ -44,6 +54,12 @@ export interface StaticAnalysisResult {
   metrics: GraphMetrics;
   tightlyCoupledModules: ModuleId[];
   complexityLevel: "low" | "moderate" | "high";
+
+  /**
+   * Raw import data from the parser (includes unresolved imports).
+   * Used for extended reporting.
+   */
+  rawImports?: FileImportData[];
 }
 
 /**

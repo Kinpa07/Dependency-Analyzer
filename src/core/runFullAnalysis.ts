@@ -3,7 +3,10 @@
 // dependency analysis pipeline for both the CLI and API server.
 
 import { findSourceFiles } from "@adapters/filesystem/fileScanner";
-import { parseImports, normalizeImportPaths } from "@adapters/filesystem/importParser";
+import {
+  parseImports,
+  normalizeImportPaths,
+} from "@adapters/filesystem/importParser";
 import { runStaticAnalysis } from "@core/analyzer";
 import { analyzeDependenciesWithLLM } from "@adapters/llm/openaiClient";
 import { buildReport } from "@core/report";
@@ -31,14 +34,23 @@ export async function runFullAnalysis() {
   // Step 3: Perform static dependency analysis
   const staticResult = runStaticAnalysis(normalized);
 
+  // Attach raw import data for report visibility (e.g. unresolved imports)
+  staticResult.rawImports = normalized;
+
   // Step 4: Optionally run LLM-based analysis for higher-level insights
   let llmInsights = null;
   if (ENV.USE_LLM) {
     llmInsights = await analyzeDependenciesWithLLM({
       modules: normalized.map((n) => n.file),
-      dependencies: Object.fromEntries(normalized.map((n) => [n.file, n.imports])),
+      dependencies: Object.fromEntries(
+        normalized.map((n) => [n.file, n.imports])
+      ),
       externals: Array.from(
-        new Set(normalized.flatMap((n) => n.imports.filter((imp) => !imp.startsWith("."))))
+        new Set(
+          normalized.flatMap((n) =>
+            n.imports.filter((imp) => !imp.startsWith("."))
+          )
+        )
       ),
       metrics: staticResult.metrics,
       cycles: staticResult.cycles,

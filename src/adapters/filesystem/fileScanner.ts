@@ -1,4 +1,4 @@
-// Recursively scans a directory for TypeScript files.
+// Recursively scans a directory for  files.
 // Skips node_modules, test files, and any excluded paths.
 
 import fs from "fs";
@@ -31,7 +31,7 @@ function isIncluded(filePath: string, options: AnalysisOptions): boolean {
 }
 
 /**
- * Walks a directory tree and collects all TypeScript files.
+ * Walks a directory tree and collects all files.
  */
 export function scanForTypeScriptFiles(
   rootPath: string,
@@ -58,7 +58,7 @@ export function scanForTypeScriptFiles(
 }
 
 /**
- * Finds all TypeScript source files starting from the given root.
+ * Finds all source files starting from the given root.
  */
 export function findSourceFiles(options: AnalysisOptions): string[] {
   const root = path.resolve(options.rootPath);
