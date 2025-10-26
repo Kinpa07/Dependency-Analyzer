@@ -33,7 +33,10 @@ function isIncluded(filePath: string, options: AnalysisOptions): boolean {
 /**
  * Walks a directory tree and collects all TypeScript files.
  */
-export function scanForTypeScriptFiles(rootPath: string, options: AnalysisOptions): string[] {
+export function scanForTypeScriptFiles(
+  rootPath: string,
+  options: AnalysisOptions
+): string[] {
   const results: string[] = [];
 
   function walk(dir: string) {
@@ -64,10 +67,6 @@ export function findSourceFiles(options: AnalysisOptions): string[] {
   }
 
   const files = scanForTypeScriptFiles(root, options);
-
-  if (files.length === 0) {
-    console.warn(`No TypeScript files found in ${root}`);
-  }
 
   return files;
 }
